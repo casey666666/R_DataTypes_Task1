@@ -1,0 +1,143 @@
+---
+title: "Task1"
+author: "Zaluska Anastasiia"
+date: "14.10.25"
+format:
+  html:
+    embed-resources: true
+editor: source
+---
+
+## Question 1 title Atomic Types
+Create the following variables related to your chosen object:
+
+- **4 numeric** values (e.g., population, temperature, size, rating)  
+- **3 integer** values (e.g., number of moons, buildings, inhabitants)  
+- **2 logical** values (e.g., `has_water`, `is_inhabited`)  
+- **3 character** values (e.g., `name`, `region`, `category`)
+My topic Planet Aurora
+
+
+Question description
+
+```{r}
+#Atomic Types code for solving task
+# Numeric values
+temperature <- 23.7        # average temperature (°C)
+radius <- 6740.5           # radius (km)
+gravity <- 9.8             # gravity (m/s²)
+atmospheric_pressure <- 1.2 # pressure (atm)
+
+# Integer values
+moons <- 2L
+volcanoes <- 154L
+cities <- 12L
+
+# Logical values
+has_water <- TRUE
+is_inhabited <- FALSE
+
+# Character values
+planet_name <- "Aurora"
+region <- "Epsilon Eridani"
+category <- "Terrestrial"
+
+
+
+
+```
+
+
+## Question 2 Vectors
+
+Create three different vectors:
+1. **Numeric vector** combining all your numeric and integer variables.  
+   *(Use `c()`.)*
+    **Sequence vector** from any number between 10–50 to 100, Choose step between 2 and 10.  
+   *(Use `seq()` or `:`.)*
+   **Logical vector** of length 10 with random `TRUE`/`FALSE` values using `sample()`.
+
+```{r}
+# Vectors code for solving task
+# 1. Numeric vector combining numeric and integer variables
+numeric_vector <- c(temperature, radius, gravity, atmospheric_pressure, moons, volcanoes, cities)
+
+# 2. Sequence vector from 20 to 100 with step 10
+sequence_vector <- seq(20, 100, by = 10)
+
+# 3. Logical vector of length 10 with random TRUE/FALSE values
+logical_vector <- sample(c(TRUE, FALSE), 10, replace = TRUE)
+
+```
+## Question 3 Matrix
+
+Create a **3×3 matrix** with random numbers between **-50 and 50** 
+(using `sample()` or `runif()`), and name its **rows and columns** according to your theme.
+Then calculate row and column averages using `rowMeans()` and `colMeans()`.
+```{r}
+# Matrix code for solving task
+# 3×3 matrix with random numbers between -50 and 50
+set.seed(42)
+planet_matrix <- matrix(sample(-50:50, 9, replace = TRUE), nrow = 3, ncol = 3)
+
+rownames(planet_matrix) <- c("North", "Equator", "South")
+colnames(planet_matrix) <- c("Minerals", "Temperature", "Humidity")
+
+planet_matrix
+rowMeans(planet_matrix)
+colMeans(planet_matrix)
+```
+
+## Question 4 List
+Create a **list** that combines all your previous objects: 
+atomic variables, vectors, and matrix.
+Add one extra element — a short **description** of your universe as a string.
+```{r}
+# List code for solving task
+planet_list <- list(
+  temperature = temperature,
+  radius = radius,
+  gravity = gravity,
+  pressure = atmospheric_pressure,
+  moons = moons,
+  volcanoes = volcanoes,
+  cities = cities,
+  has_water = has_water,
+  is_inhabited = is_inhabited,
+  planet_name = planet_name,
+  region = region,
+  category = category,
+  numeric_vector = numeric_vector,
+  sequence_vector = sequence_vector,
+  logical_vector = logical_vector,
+  planet_matrix = planet_matrix,
+  description = "Aurora is a volcanically active planet with two moons and potential for future habitation."
+)
+```
+## Question 5 Factor
+Create a **factor variable** representing categories within your universe, e.g.:
+- `"low"`, `"medium"`, `"high"` 
+- `"infant"`, `"child"`, `"adult"`  
+- `"poor"`, `"average"`, `"rich"`
+Make sure you have **at least 5 observations** total.  
+Then use `table()` to show how many objects fall into each category.
+```{r}
+# Factor code for solving task
+# City development levels
+development_level <- factor(
+  c("low", "medium", "high", "medium", "high"),
+  levels = c("low", "medium", "high")
+)
+
+table(development_level)
+```
+## Question 6 Data Frame
+Create a **data frame** related to your object that includes:
+1. **5–8 observations** (rows)  
+2. **At least 3 columns** of different data types 
+(e.g., name, numeric value, logical flag, category)
+Then:
+- Rename the columns using `names()` or `colnames()`. 
+- Display its structure with `str()` and its summary with `summary()`. 
+- Add a new column derived from the others (for example, a ratio or condition).
+
